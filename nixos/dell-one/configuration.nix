@@ -28,12 +28,22 @@
       ./applications/romvault.nix
       ./applications/srcds.nix
       ./applications/sourcemod.nix
+      ./ai/ollama.nix
     ];
 
   # Nix Settings.
   nix.settings = {
     auto-optimise-store = true;
     experimental-features = [ "nix-command" "flakes" ];
+    trusted-users = [ "root" "andrew" ];
+    substituters = [
+      "https://cache.nixos.org"
+      "https://cache.nixos-cuda.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+    ];
   };
 
   # Generation history.
@@ -266,8 +276,6 @@
     memoryPercent = 25;
   };
   documentation.nixos.enable = false;
-
-  nix.settings.trusted-users = [ "root" "andrew" ];
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
