@@ -25,7 +25,6 @@
 
       controlcenter.BatteryShowPercentage = true;
       WindowManager.EnableStandardClickToShowDesktop = false;
-      TimeMachine.DoNotOfferNewDisksForBackup = true;
 
       CustomUserPreferences = {
         NSGlobalDomain = {
@@ -43,6 +42,7 @@
         "com.apple.print.PrintingPrefs" = {
           "Quit When Finished" = true;
         };
+        "com.apple.TimeMachine".DoNotOfferNewDisksForBackup = true;
         "com.apple.ImageCapture".disableHotPlug = true;
         "com.apple.commerce".AutoUpdate = true;
         "com.apple.desktopservices" = {
