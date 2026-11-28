@@ -14,6 +14,7 @@
     };
     
     casks = [
+      "antigravity-cli"
       "balenaetcher"
       "brave-browser"
       "bitwarden"
@@ -21,7 +22,6 @@
       "eqmac"
       "fs-uae-emulator"
       "fs-uae-launcher"
-      "grok-build"
       "iterm2"
       "steam"
       "synology-drive"
@@ -36,7 +36,6 @@
     brews = [
       "ancient"
       "bitwarden-cli"
-      "container"
       "e2fsprogs"
       "fs-uae"
       "gnupg"
