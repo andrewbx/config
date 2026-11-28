@@ -25,12 +25,11 @@
 
       controlcenter.BatteryShowPercentage = true;
       WindowManager.EnableStandardClickToShowDesktop = false;
-      
+      TimeMachine.DoNotOfferNewDisksForBackup = true;
+
       CustomUserPreferences = {
         NSGlobalDomain = {
           WebKitDeveloperExtras = true;
-          AppleInterfaceStyle = "Dark";
-          "com.apple.swipescrolldirection" = 0;
         };
         "com.apple.SoftwareUpdate" = {
           AutomaticCheckEnabled = true;
@@ -44,7 +43,6 @@
         "com.apple.print.PrintingPrefs" = {
           "Quit When Finished" = true;
         };
-        "com.apple.TimeMachine".DoNotOfferNewDisksForBackup = true;
         "com.apple.ImageCapture".disableHotPlug = true;
         "com.apple.commerce".AutoUpdate = true;
         "com.apple.desktopservices" = {
@@ -72,7 +70,7 @@
           UseBorder = 1;
         };
       };
-      
+
       finder = {
         AppleShowAllFiles = false;
         AppleShowAllExtensions = true;
@@ -89,6 +87,8 @@
       };
 
       NSGlobalDomain = {
+        AppleInterfaceStyle = "Dark";
+        "com.apple.swipescrolldirection" = false;
         NSAutomaticSpellingCorrectionEnabled = false;
         NSAutomaticCapitalizationEnabled = false;
         NSAutomaticPeriodSubstitutionEnabled = false;
