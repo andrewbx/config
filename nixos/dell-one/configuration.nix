@@ -9,26 +9,16 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./common.nix
-      ./filesystem/filesystem.nix
-      ./networking/network.nix
-      ./security/security-os.nix
-      ./security/security-tools.nix
-      ./virtualisation/virtualisation.nix
-      ./containers/containers.nix
-      ./console/shell.nix
-      ./hardware/nvidia.nix
-      ./gui/gnome.nix
-      ./applications/amiga.nix
-      ./applications/office.nix
-      ./applications/steam.nix
-      ./applications/cdrtools.nix
-      ./applications/vice.nix
-      ./applications/zx.nix
-      ./applications/mame.nix
-      ./applications/romvault.nix
-      ./applications/srcds.nix
-      ./applications/sourcemod.nix
-      ./ai/ollama.nix
+      ./filesystem
+      ./networking
+      ./security
+      ./virtualisation
+      ./containers
+      ./console
+      ./hardware
+      ./gui
+      ./applications
+      ./ai
     ];
 
   # Nix Settings.
@@ -222,7 +212,6 @@
     htop
     hdparm
     jq
-    jetbrains-mono
     fastfetch
     file-roller
     _7zz
@@ -275,6 +264,8 @@
     algorithm = "lz4";
     memoryPercent = 25;
   };
+
+  services.logrotate.enable = true;
   documentation.nixos.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system

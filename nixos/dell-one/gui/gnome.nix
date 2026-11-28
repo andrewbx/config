@@ -28,14 +28,55 @@
     always-show-log-out=true
   '';
 
-  programs.dconf.enable = true;
-
   environment.systemPackages = with pkgs; [
     gtk3
     gnomeExtensions.just-perfection
     gnomeExtensions.appindicator
     gnomeExtensions.no-overview
     gnomeExtensions.dash-to-dock
+    gnomeExtensions.desktop-icons-ng-ding
+    gnomeExtensions.blur-my-shell
+    gnomeExtensions.appindicator
+    gnomeExtensions.caffeine
+    hardinfo2
+  ];
+
+  programs.dconf.enable = true;
+
+  programs.dconf.profiles.user.databases = [
+    {
+      lockAll = false;
+
+      settings = {
+        "org/gnome/shell" = {
+          enabled-extensions = [
+            pkgs.gnomeExtensions.dash-to-dock.extensionUuid           
+          ];
+        };
+
+        "org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          monospace-font-name = "JetBrainsMono Nerd Font Mono 12";
+          clock-show-weekday = true;
+          show-battery-percentage = true;
+          enable-hot-corners = true;
+        };
+
+        "org/gnome/desktop/wm/preferences" = {
+          button-layout = "close,minimize,maximize:";
+        };
+
+        "org/gnome/desktop/wm/keybindings" = {
+          close = [ "<Super>q" ];
+          show-desktop = [ "<Super>d" ];
+        };
+
+        "org/gnome/desktop/peripherals/touchpad" = {
+          tap-to-click = false;
+          natural-scroll = false;
+        };
+      };
+    }
   ];
 
   environment.sessionVariables.XDG_DATA_DIRS = lib.mkAfter [
@@ -49,18 +90,4 @@
     group = "cdrom";
     capabilities = "cap_dac_read_search,cap_dac_override,cap_sys_rawio,cap_ipc_lock,cap_net_raw,cap_sys_nice+ep";
   };
-
-  programs.dconf.profiles.user.databases = [
-    {
-      lockAll = false;
-
-      settings = {
-        "org/gnome/shell" = {
-          enabled-extensions = [
-            pkgs.gnomeExtensions.dash-to-dock.extensionUuid           
-          ];
-        };
-      };
-    }
-  ];
 }

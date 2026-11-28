@@ -50,4 +50,8 @@ in
 
   # Set Zsh as default user shell.
   users.defaultUserShell = pkgs.zsh;
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
 }
