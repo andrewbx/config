@@ -7,15 +7,13 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./common.nix
-      ./filesystem/filesystem.nix
-      ./networking/network.nix
-      ./networking/snmp.nix
-      ./security/security-os.nix
-      ./security/security-tools.nix
-      ./console/shell.nix
-      ./applications/technitium.nix
-#     ./virtualisation/virtualisation.nix
-#     ./containers/containers.nix
+      ./filesystem
+      ./networking
+      ./security
+      ./console
+      ./applications
+#     ./virtualisation
+#     ./containers
     ];
 
   # Nix Settings.
@@ -215,6 +213,8 @@
       queue.size="10000"
     )
   '';
+
+  services.logrotate.enable = true;
 
   # This value determines the NixOS release.
   system.stateVersion = "25.11";

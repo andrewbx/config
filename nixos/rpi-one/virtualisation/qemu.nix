@@ -1,15 +1,7 @@
 { config, pkgs, ... }:
 
-let
-  user = config.myConfig.user;
-  group = config.myConfig.group;
-  work = config.myConfig.work;
-in
 {
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
+  programs.virt-manager.enable = true;
 
   virtualisation.libvirtd = {
     enable = true;
@@ -25,22 +17,11 @@ in
     };
   };
 
-  programs.virt-manager.enable = true;
-
   virtualisation.libvirtd.allowedBridges = [
     "virbr0"
   ];
 
   virtualisation.spiceUSBRedirection.enable = true;
-
-  systemd.tmpfiles.rules = [
-    "d ${work}/VM 0755 ${user} ${group} -"
-  ];
-
-  boot.kernelParams = [
-    # "intel_iommu=on"
-    # "iommu=pt"
-  ];
 
   environment.systemPackages = with pkgs; [
     qemu_kvm
