@@ -13,8 +13,8 @@
     useDHCP = false;
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 53 822 5380 853 443 ];
-      allowedUDPPorts = [ 53 ];
+      allowedTCPPorts = [ ];
+      allowedUDPPorts = [ ];
     };
     resolvconf.enable = false;
   };
@@ -150,4 +150,12 @@
     nameserver 1.1.1.1
     nameserver 1.0.0.1
   '';
+
+  environment.systemPackages = with pkgs; [
+    curl
+    dnsutils
+    (lib.hiPrio pkgs.nettools)
+    wget
+    iperf3
+  ];
 }

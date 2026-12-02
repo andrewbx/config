@@ -26,7 +26,7 @@ in
 
     containers.unifi-db = {
       image = "mongo:4.4";
-
+      log-driver = "local";
       autoStart = true;
 
       environment = {
@@ -52,7 +52,7 @@ in
 
     containers.unifi-network-application = {
       image = "linuxserver/unifi-network-application:latest";
-
+      log-driver = "local";
       autoStart = true;
 
       dependsOn = [

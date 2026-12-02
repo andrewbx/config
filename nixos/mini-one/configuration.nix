@@ -7,23 +7,14 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./common.nix
-      ./filesystem/filesystem.nix
-      ./networking/network.nix
-      ./networking/ssh.nix
-      ./networking/snmp.nix
-      ./networking/pxeboot.nix
-      ./security/security-os.nix
-      ./security/security-tools.nix
-      ./virtualisation/virtualisation.nix
-      ./containers/containers.nix
-      ./console/shell.nix
-      ./applications/technitium.nix
-      ./applications/forgejo.nix
-      ./applications/srcds.nix
-      ./applications/sourcemod.nix
-      ./applications/nginx.nix
-      ./sync/sync-containers.nix
-      ./sync/sync-forgejo.nix
+      ./filesystem
+      ./networking
+      ./security
+      ./virtualisation
+      ./containers
+      ./console
+      ./applications
+      ./sync
     ];
 
   # Nix Settings.
@@ -59,6 +50,10 @@
 
   # Blacklist kernel modules.
   boot.blacklistedKernelModules = [ "snd_hda_intel" "btusb" "bluetooth" ];
+
+  boot.kernelParams = [
+    "libata.force=1.00:nolpm"
+  ];
 
   # Disable Bluetooth.
   hardware.bluetooth.enable = false;
@@ -204,17 +199,7 @@
 
   # Setup rsyslog and forward to log server.
   services.rsyslogd.enable = true;
-  services.rsyslogd.extraConfig = ''
-    *.* action(
-      type="omfwd"
-      target="172.16.16.253"
-      port="514"
-      protocol="udp"
-      action.resumeRetryCount="100"
-      queue.type="linkedList"
-      queue.size="10000"
-    )
-  '';
+  services.logrotate.enable = true;
 
   # This value determines the NixOS release.
   system.stateVersion = "25.11";

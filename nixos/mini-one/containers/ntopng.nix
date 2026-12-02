@@ -79,6 +79,7 @@
 
   virtualisation.oci-containers.containers.snort = {
     image = "local/snort3-core2";
+    log-driver = "local";
     autoStart = true;
 
     extraOptions = [
@@ -113,6 +114,7 @@
 
   virtualisation.oci-containers.containers.ntopng = {
     image = "ntop/ntopng:latest";
+    log-driver = "local";
     autoStart = true;
 
     extraOptions = [
@@ -146,3 +148,4 @@
     3002
   ];
 }
+

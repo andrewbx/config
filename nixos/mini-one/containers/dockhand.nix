@@ -10,6 +10,7 @@ in
     containers = {
       dockhand = {
         image = "fnsys/dockhand:d8a41063-baseline";
+        log-driver = "local";
 
         ports = [
           "3000:3000"

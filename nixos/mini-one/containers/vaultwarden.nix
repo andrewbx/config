@@ -26,6 +26,7 @@ in
 
     containers.vaultwarden = {
       image = "vaultwarden/server:latest";
+      log-driver = "local";
 
       cmd = [
         "/start.sh"

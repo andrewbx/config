@@ -9,6 +9,7 @@ in
 
     containers.lyrionmusicserver = {
       image = "lmscommunity/lyrionmusicserver:latest";
+      log-driver = "local";
 
       environment = {
         TZ = "Europe/London";

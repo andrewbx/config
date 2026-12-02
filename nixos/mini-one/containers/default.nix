@@ -16,13 +16,19 @@ in
       ./unifi-ns.nix
       ./lms.nix
       ./librenms.nix
-      ./ntopng.nix
+      #./ntopng.nix
     ];
 
   virtualisation.docker = {
     enable = true;
     daemon.settings = {
       "userland-proxy" = false;
+      "log-driver" = "local";
+
+      "log-opts" = {
+        "max-size" = "20m";
+        "max-file" = "3";
+      };
     };
   };
 

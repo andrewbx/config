@@ -27,6 +27,7 @@ in
     containers = {
       freshrss = {
         image = "lscr.io/linuxserver/freshrss:latest";
+        log-driver = "local";
 
         ports = [
           "8882:80"

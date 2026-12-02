@@ -9,7 +9,7 @@ in
 
     containers.airprint = {
       image = "chuckcharlie/cups-avahi-airprint:latest";
-
+      log-driver = "local";
       autoStart = true;
 
       environmentFiles = [

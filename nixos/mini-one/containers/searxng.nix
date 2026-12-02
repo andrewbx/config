@@ -27,6 +27,7 @@ in
     containers = {
       searxng = {
         image = "searxng/searxng:latest";
+        log-driver = "local";
 
         ports = [
           "7780:8080"
@@ -54,6 +55,7 @@ in
 
       valkey = {
         image = "docker.io/valkey/valkey:8-alpine";
+        log-driver = "local";
 
         cmd = [
           "valkey-server"

@@ -30,6 +30,7 @@ in
   virtualisation.oci-containers.containers = {
     librenms-db = {
       image = "mariadb:10.11";
+      log-driver = "local";
       autoStart = true;
 
       environmentFiles = [
@@ -59,6 +60,7 @@ in
 
     librenms-redis = {
       image = "redis:7-alpine";
+      log-driver = "local";
       autoStart = true;
 
       environment = {
@@ -72,6 +74,7 @@ in
 
     librenms = {
       image = "librenms/librenms:latest";
+      log-driver = "local";
       autoStart = true;
 
       ports = [
@@ -110,6 +113,7 @@ in
 
     librenms-syslog = {
       image = "librenms/librenms:latest";
+      log-driver = "local";
       autoStart = true;
 
       ports = [
@@ -150,6 +154,7 @@ in
 
     librenms-dispatcher = {
       image = "librenms/librenms:latest";
+      log-driver = "local";
       autoStart = true;
 
       environmentFiles = [

@@ -20,7 +20,7 @@ let
     "https://mirrors.slackware.com/slackware/slackware64-15.0";
 
   rocky10Url =
-    "https://download.rockylinux.org/pub/rocky/10.2/BaseOS/x86_64/os";
+    "https://downloads.rockylinux.org/vault/rocky/10.2/BaseOS/x86_64/os";
 
   almaUrl =
     "https://repo.almalinux.org/almalinux/10/BaseOS/x86_64/os";
@@ -30,6 +30,9 @@ let
 
   alpineUrl =
     "https://dl-cdn.alpinelinux.org/alpine/latest-stable";
+
+  omarchyUrl =
+    "https://iso.omarchy.org/omarchy-4.5.0-x86.iso";
 
 in
 {
@@ -75,6 +78,9 @@ in
 
     "d ${tftpRoot}/alpine 0755 root root -"
     "d ${httpRoot}/alpine 0755 root root -"
+
+    "d ${tftpRoot}/omarchy 0755 root root -"
+    "d ${httpRoot}/omarchy 0755 root root -"
   ];
 
   systemd.services.pxeboot-update = {
@@ -96,6 +102,7 @@ in
       mkdir -p ${tftpRoot}/rocky/10
       mkdir -p ${tftpRoot}/alma/10
       mkdir -p ${tftpRoot}/memtest
+      mkdir -p ${tftpRoot}/omarchy
 
       mkdir -p ${httpRoot}/nixos
       mkdir -p ${httpRoot}/debian/bookworm-i386
@@ -105,6 +112,7 @@ in
       mkdir -p ${httpRoot}/rocky/10
       mkdir -p ${httpRoot}/alma/10
       mkdir -p ${httpRoot}/memtest
+      mkdir -p ${httpRoot}/omarchy
 
       echo "============================================"
       echo " Building reduced NixOS netboot image 26.05 "
@@ -346,6 +354,37 @@ in
 
       echo
       echo "========================================"
+      echo " Downloading Omarchy 4.5.0"
+      echo "========================================"
+
+      omarchyIso="$(mktemp)"
+
+      ${pkgs.curl}/bin/curl -fL --retry 3 \
+        --output "$omarchyIso" \
+        ${omarchyUrl}
+
+      rm -rf ${httpRoot}/omarchy/arch
+
+      ${pkgs.xorriso}/bin/xorriso \
+        -osirrox on \
+        -indev "$omarchyIso" \
+        -extract /arch ${httpRoot}/omarchy/arch
+
+      rm -f "$omarchyIso"
+
+      install -m 0644 \
+        ${httpRoot}/omarchy/arch/boot/x86_64/vmlinuz-linux-omarchy \
+        ${tftpRoot}/omarchy/vmlinuz
+
+      install -m 0644 \
+        ${httpRoot}/omarchy/arch/boot/x86_64/initramfs-linux-omarchy.img \
+        ${tftpRoot}/omarchy/initramfs
+
+      cp ${tftpRoot}/omarchy/vmlinuz ${httpRoot}/omarchy/vmlinuz
+      cp ${tftpRoot}/omarchy/initramfs ${httpRoot}/omarchy/initramfs
+
+      echo
+      echo "========================================"
       echo " Creating PXELINUX/iPXE configuration"
       echo "========================================"
 
@@ -414,6 +453,11 @@ LABEL alpine
     MENU LABEL Alpine Linux 3.24.2 (32-bit)      x86
     KERNEL alpine/vmlinuz-lts
     APPEND initrd=alpine/initramfs-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://172.16.16.253/alpine/modloop-lts alpine_repo=${alpineUrl}/main
+
+LABEL omarchy
+    MENU LABEL Omarchy 4.5.0 (64-bit)             x86_64
+    KERNEL omarchy/vmlinuz
+    APPEND initrd=omarchy/initramfs ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/
 EOF
       # The Tecra previously required the MAC-specific file.
       install -m 0644 \
@@ -440,6 +484,7 @@ item rocky        Rocky Linux 10 x86_64 (64-bit)
 item alma         AlmaLinux 10 x86_64 (64-bit)
 item almav2       AlmaLinux 10 x86_64v2 (64-bit)
 item alpine       Alpine Linux 3.24.2 x86 (32-bit)
+item omarchy      Omarchy 4.5.0 x86_64 (64-bit)
 item windows7     Windows 7 Professional SP1 (32-bit)
 item windows10    Windows 10 Professional (32-bit)
 item windows11    Windows 11 Professional (64-bit)
@@ -502,6 +547,12 @@ boot
 kernel ${pxebootUrl}/alpine/vmlinuz-lts
 initrd ${pxebootUrl}/alpine/initramfs-lts
 imgargs vmlinuz-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://172.16.16.253/alpine/modloop-lts alpine_repo=${alpineUrl}/main
+boot
+
+:omarchy
+kernel ${pxebootUrl}/omarchy/vmlinuz
+initrd ${pxebootUrl}/omarchy/initramfs
+imgargs vmlinuz ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/ copytoram=n
 boot
 
 :windows7

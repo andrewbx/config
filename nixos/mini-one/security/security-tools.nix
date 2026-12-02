@@ -5,5 +5,6 @@
     nmap
     lynis
     aircrack-ng
+    tcpdump
   ];
 }

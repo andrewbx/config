@@ -3,14 +3,14 @@
   # Technitium DNS.
   services.technitium-dns-server = {
     enable = true;
-    package = pkgs.runCommand "technitium-dns-server-15.4" {
+    package = pkgs.runCommand "technitium-dns-server-15.6.2" {
       nativeBuildInputs = [ pkgs.makeWrapper ];
     } ''
       mkdir -p $out/lib/technitium-dns-server $out/bin
 
       ${pkgs.gnutar}/bin/tar -xzvf ${pkgs.fetchurl {
         url = "https://download.technitium.com/dns/DnsServerPortable.tar.gz";
-        hash = "sha256-RhrAnUMErOhQk/wXsQp+4TqHlurgrbQ5OGa9TWarKD8=";
+        hash = "sha256-UfLU668VaoUDXoIK/eXh1Cjxkgo31/DGUgP7F2aRfgg=";
       }} -C $out/lib/technitium-dns-server
 
     makeWrapper ${pkgs.dotnetCorePackages.aspnetcore_10_0}/bin/dotnet $out/bin/technitium-dns-server \
@@ -72,15 +72,25 @@
   };
 
   services.rsyslogd.extraConfig = ''
+    module(load="imfile")
     input(
       type="imfile"
       File="/var/lib/technitium-dns/logs/*.log"
       Tag="technitium-dns"
-      StateFile="imfile-technitium-dns"
       Severity="info"
       Facility="local0"
       PersistStateInterval="200"
       readMode="1"
     )
   '';
+
+  networking.firewall.allowedTCPPorts = [
+    53
+    853
+    5380
+  ];
+
+  networking.firewall.allowedUDPPorts = [
+    53
+  ];
 }
