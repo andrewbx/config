@@ -147,13 +147,14 @@
   environment.etc."resolv.conf".text = ''
     options edns0 rotate timeout:1 attempts:2
     nameserver 127.0.0.1
-    nameserver 1.1.1.1
-    nameserver 1.0.0.1
+    nameserver 9.9.9.10
+    nameserver 149.112.112.10
   '';
 
   environment.systemPackages = with pkgs; [
     curl
     dnsutils
+    knot-dns
     (lib.hiPrio pkgs.nettools)
     wget
     iperf3

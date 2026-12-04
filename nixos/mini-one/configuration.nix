@@ -153,6 +153,7 @@
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
     lm_sensors
+    lsof
     iotop
     sqlite
     bat

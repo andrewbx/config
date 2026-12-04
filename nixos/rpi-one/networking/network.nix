@@ -154,6 +154,7 @@
   environment.systemPackages = with pkgs; [
     curl
     dnsutils
+    knot-dns
     (lib.hiPrio pkgs.nettools)
     wget
     iperf3
