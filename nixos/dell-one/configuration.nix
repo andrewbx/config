@@ -65,7 +65,6 @@
       };
     };
 
-    initrd.verbose = false;
     consoleLogLevel = 3;
     kernelParams = [ 
       "quiet" 
@@ -90,9 +89,11 @@
   hardware.usb-modeswitch.enable = true;
 
   # systemd journald.
-  services.journald.extraConfig = ''
-    Storage=volatile
-  '';
+  services.journald.settings = {
+    Journal = {
+      Storage = "volatile";
+    };
+  };
 
   systemd.services.systemd-udev-settle.enable = false;
   systemd.targets.network-online.enable = false;

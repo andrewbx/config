@@ -24,7 +24,7 @@ in
     host = "127.0.0.1";
     port = 11434;
 
-    models = "${aiDir}/ollama/models";
+    modelsDir = "${aiDir}/ollama/models";
 
     user = "ollama";
     group = "ollama";

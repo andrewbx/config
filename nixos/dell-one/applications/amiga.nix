@@ -58,36 +58,11 @@ let
       "lhafile"
     ];
   };
-
-  fsuaeLauncher = pkgs.fsuae-launcher.overrideAttrs (old: rec {
-    version = "3.2.35";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "FrodeSolheim";
-      repo = "fs-uae-launcher";
-      rev = "c132e6e";
-      hash = "sha256-ggzius1jVtjWerzBpY5oLcPqymN9IVDCwQz+bW9igGg=";
-    };
-
-    buildInputs =
-      (old.buildInputs or [])
-      ++ [
-        lhafile
-        pkgs.python3Packages.pyopengl
-        pkgs.python3Packages.distutils
-        pkgs.python3Packages.setuptools
-        pkgs.libsForQt5.qtwayland
-      ];
-      qtWrapperArgs = (old.qtWrapperArgs or []) ++ [
-        "--set QT_QPA_PLATFORM wayland"
-        "--prefix QT_PLUGIN_PATH : ${pkgs.libsForQt5.qtwayland.bin}/lib/qt-5.15.19/plugins"
-      ];
-  });
 in
 {
   environment.systemPackages = with pkgs; [
     fsuae
-    fsuaeLauncher
+    fsuae-launcher
     lhafile
     lhasa
     uade
