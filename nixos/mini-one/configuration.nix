@@ -59,9 +59,11 @@
   hardware.bluetooth.enable = false;
 
   # systemd journald.
-  services.journald.extraConfig = ''
-    Storage=volatile
-  '';
+  services.journald.settings = {
+    Journal = {
+      Storage = "volatile";
+    };
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/London";
