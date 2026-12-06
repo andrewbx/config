@@ -3,7 +3,7 @@
 let
   tftpRoot = "/srv/tftp";
   httpRoot = "/srv/http";
-  
+
   pxebootUrl = "http://pxeboot.devnull.uk";
   ipxeUrl = "https://boot.ipxe.org";
 
@@ -32,13 +32,29 @@ let
     "https://dl-cdn.alpinelinux.org/alpine/latest-stable";
 
   omarchyUrl =
-    "https://iso.omarchy.org/omarchy-4.5.0-x86.iso";
+    "https://iso.omarchy.org/omarchy-4.6.0-x86.iso";
+
+  omarchyArmUrl =
+    "https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso";
 
 in
 {
   services.tftpd = {
-    enable = true;
+    enable = false;
     path = tftpRoot;
+  };
+
+  services.xinetd = {
+    enable = true;
+    services = [
+      {
+        name = "tftp";
+        protocol = "udp";
+        user = "root";
+        server = "${pkgs.tftp-hpa}/sbin/in.tftpd";
+        serverArgs = "--secure --blocksize 1468 --verbose ${tftpRoot}";
+      }
+    ];
   };
 
   systemd.tmpfiles.rules = [
@@ -81,6 +97,8 @@ in
 
     "d ${tftpRoot}/omarchy 0755 root root -"
     "d ${httpRoot}/omarchy 0755 root root -"
+    "d ${tftpRoot}/omarchy/arm 0755 root root -"
+    "d ${httpRoot}/omarchy/arm 0755 root root -"
   ];
 
   systemd.services.pxeboot-update = {
@@ -103,6 +121,7 @@ in
       mkdir -p ${tftpRoot}/alma/10
       mkdir -p ${tftpRoot}/memtest
       mkdir -p ${tftpRoot}/omarchy
+      mkdir -p ${tftpRoot}/omarchy/arm
 
       mkdir -p ${httpRoot}/nixos
       mkdir -p ${httpRoot}/debian/bookworm-i386
@@ -113,6 +132,7 @@ in
       mkdir -p ${httpRoot}/alma/10
       mkdir -p ${httpRoot}/memtest
       mkdir -p ${httpRoot}/omarchy
+      mkdir -p ${httpRoot}/omarchy/arm
 
       echo "============================================"
       echo " Building reduced NixOS netboot image 26.05 "
@@ -354,7 +374,7 @@ in
 
       echo
       echo "========================================"
-      echo " Downloading Omarchy 4.5.0"
+      echo " Downloading Omarchy 4.6.0"
       echo "========================================"
 
       omarchyIso="$(mktemp)"
@@ -382,6 +402,57 @@ in
 
       cp ${tftpRoot}/omarchy/vmlinuz ${httpRoot}/omarchy/vmlinuz
       cp ${tftpRoot}/omarchy/initramfs ${httpRoot}/omarchy/initramfs
+
+      echo
+      echo "========================================"
+      echo " Downloading Omarchy 4.6.0 ARM64"
+      echo "========================================"
+
+      omarchyArmIso="$(mktemp)"
+
+      ${pkgs.curl}/bin/curl -fL --retry 3 \
+        --output "$omarchyArmIso" \
+        ${omarchyArmUrl}
+
+      rm -rf ${httpRoot}/omarchy/arm/arch
+
+      ${pkgs.xorriso}/bin/xorriso \
+        -osirrox on \
+        -indev "$omarchyArmIso" \
+        -extract /arch ${httpRoot}/omarchy/arm/arch
+
+      rm -f "$omarchyArmIso"
+
+      armBootDir="${httpRoot}/omarchy/arm/arch/boot/aarch64"
+      armKernel="$armBootDir/vmlinuz-linux-omarchy"
+      armInitramfs="$armBootDir/initramfs-linux-omarchy.img"
+
+      if [ ! -s "$armKernel" ]; then
+        echo "ERROR: ARM64 kernel not found: $armKernel"
+        echo "Available boot files:"
+        find "$armBootDir" -maxdepth 2 -type f -print 2>/dev/null || true
+        exit 1
+      fi
+
+      if [ ! -s "$armInitramfs" ]; then
+        echo "ERROR: ARM64 initramfs not found: $armInitramfs"
+        echo "Available boot files:"
+        find "$armBootDir" -maxdepth 2 -type f -print 2>/dev/null || true
+        exit 1
+      fi
+
+      install -m 0644 \
+        "$armKernel" \
+        ${tftpRoot}/omarchy/arm/vmlinuz
+
+      install -m 0644 \
+        "$armInitramfs" \
+        ${tftpRoot}/omarchy/arm/initramfs
+
+      cp ${tftpRoot}/omarchy/arm/vmlinuz ${httpRoot}/omarchy/arm/vmlinuz
+      cp ${tftpRoot}/omarchy/arm/vmlinuz ${tftpRoot}/omarchy/arm/Image
+      cp ${tftpRoot}/omarchy/arm/vmlinuz ${httpRoot}/omarchy/arm/Image
+      cp ${tftpRoot}/omarchy/arm/initramfs ${httpRoot}/omarchy/arm/initramfs
 
       echo
       echo "========================================"
@@ -455,7 +526,7 @@ LABEL alpine
     APPEND initrd=alpine/initramfs-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://172.16.16.253/alpine/modloop-lts alpine_repo=${alpineUrl}/main
 
 LABEL omarchy
-    MENU LABEL Omarchy 4.5.0 (64-bit)             x86_64
+    MENU LABEL Omarchy 4.6.0 (64-bit)             x86_64
     KERNEL omarchy/vmlinuz
     APPEND initrd=omarchy/initramfs ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/
 EOF
@@ -484,7 +555,8 @@ item rocky        Rocky Linux 10 x86_64 (64-bit)
 item alma         AlmaLinux 10 x86_64 (64-bit)
 item almav2       AlmaLinux 10 x86_64v2 (64-bit)
 item alpine       Alpine Linux 3.24.2 x86 (32-bit)
-item omarchy      Omarchy 4.5.0 x86_64 (64-bit)
+item omarchy      Omarchy 4.6.0 x86_64 (64-bit)
+item omarchy-arm  Omarchy 4.6.0 ARM64 (aarch64)
 item windows7     Windows 7 Professional SP1 (32-bit)
 item windows10    Windows 10 Professional (32-bit)
 item windows11    Windows 11 Professional (64-bit)
@@ -552,7 +624,15 @@ boot
 :omarchy
 kernel ${pxebootUrl}/omarchy/vmlinuz
 initrd ${pxebootUrl}/omarchy/initramfs
-imgargs vmlinuz ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/ copytoram=n
+initrd ${pxebootUrl}/omarchy/netsupport
+imgargs vmlinuz ip=:::::eth0:dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/ copytoram=n
+boot
+
+:omarchy-arm
+kernel ${pxebootUrl}/omarchy/arm/Image
+initrd ${pxebootUrl}/omarchy/arm/initramfs
+initrd ${pxebootUrl}/omarchy/arm/netsupport
+imgargs Image ip=:::::eth0:dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/arm/ copytoram=n
 boot
 
 :windows7
