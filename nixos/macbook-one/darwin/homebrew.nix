@@ -15,7 +15,7 @@
     
     casks = [
       "antigravity-cli"
-      "balenaetcher"
+      "etcher"
       "brave-browser"
       "bitwarden"
       "ccleaner"
@@ -46,6 +46,7 @@
       "sdl2-compat"
       "sevenzip"
       "uade"
+      "ollama"
     ];
 
     taps = [

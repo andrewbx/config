@@ -26,6 +26,7 @@
       nerd-fonts.hack
       nmap
       zstd
+      opencode
     ];
   };
 }

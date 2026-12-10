@@ -16,5 +16,6 @@
     };
 
     file.".hushlogin".text = "";
+    enableNixpkgsReleaseCheck = false;
   };
 }
