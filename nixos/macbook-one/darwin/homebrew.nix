@@ -14,6 +14,7 @@
     };
     
     casks = [
+      "codex"
       "antigravity-cli"
       "etcher"
       "brave-browser"
@@ -29,7 +30,7 @@
       "winbox"
       "wireshark-app"
       "logi-options+"
-      "vscodium"
+      "visual-studio-code"
       "onlyoffice"
     ];
 
