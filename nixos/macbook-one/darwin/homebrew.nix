@@ -48,6 +48,7 @@
       "sevenzip"
       "uade"
       "ollama"
+      "rdap"
     ];
 
     taps = [

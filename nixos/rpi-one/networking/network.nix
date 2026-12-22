@@ -158,5 +158,6 @@
     (lib.hiPrio pkgs.nettools)
     wget
     iperf3
+    rdap
   ];
 }

@@ -40,6 +40,7 @@
     irssi
     filezilla
     (lib.hiPrio pkgs.nettools)
+    rdap
   ];
 }
 
