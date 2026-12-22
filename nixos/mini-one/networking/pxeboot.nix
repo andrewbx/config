@@ -32,10 +32,10 @@ let
     "https://dl-cdn.alpinelinux.org/alpine/latest-stable";
 
   omarchyUrl =
-    "https://iso.omarchy.org/omarchy-4.6.0-x86.iso";
+    "https://iso.omarchy.org/omarchy-4.6.1-x86.iso";
 
   omarchyArmUrl =
-    "https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso";
+    "https://iso.omarchy.org/omarchy-4.6.1-aarch64.iso";
 
 in
 {
@@ -52,7 +52,7 @@ in
         protocol = "udp";
         user = "root";
         server = "${pkgs.tftp-hpa}/sbin/in.tftpd";
-        serverArgs = "--secure --blocksize 1468 --verbose ${tftpRoot}";
+        serverArgs = "--secure --verbose ${tftpRoot}";
       }
     ];
   };
@@ -135,7 +135,7 @@ in
       mkdir -p ${httpRoot}/omarchy/arm
 
       echo "============================================"
-      echo " Building reduced NixOS netboot image 26.05 "
+      echo " Building reduced NixOS netboot image 26.11 "
       echo "============================================"
 
       netboot="$(
@@ -225,7 +225,7 @@ in
 
       echo
       echo "========================================"
-      echo " Installing NixOS 26.05"
+      echo " Installing NixOS 26.11"
       echo "========================================"
 
       install -m 0644 \
@@ -374,7 +374,7 @@ in
 
       echo
       echo "========================================"
-      echo " Downloading Omarchy 4.6.0"
+      echo " Downloading Omarchy 4.6.1"
       echo "========================================"
 
       omarchyIso="$(mktemp)"
@@ -405,7 +405,7 @@ in
 
       echo
       echo "========================================"
-      echo " Downloading Omarchy 4.6.0 ARM64"
+      echo " Downloading Omarchy 4.6.1 ARM64"
       echo "========================================"
 
       omarchyArmIso="$(mktemp)"
@@ -481,7 +481,7 @@ PROMPT 0
 TIMEOUT 100
 
 LABEL nixos
-    MENU LABEL NixOS 26.05 (64-bit)              x86_64
+    MENU LABEL NixOS 26.11 (64-bit)              x86_64
     KERNEL bzImage
     APPEND initrd=initrd $kernel_args
 
@@ -526,7 +526,7 @@ LABEL alpine
     APPEND initrd=alpine/initramfs-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://172.16.16.253/alpine/modloop-lts alpine_repo=${alpineUrl}/main
 
 LABEL omarchy
-    MENU LABEL Omarchy 4.6.0 (64-bit)             x86_64
+    MENU LABEL Omarchy 4.6.1 (64-bit)             x86_64
     KERNEL omarchy/vmlinuz
     APPEND initrd=omarchy/initramfs ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/
 EOF
@@ -546,7 +546,7 @@ EOF
 :start
 menu PXE Boot Menu
 item --gap -- --[ OPERATING SYSTEMS ]----------------------
-item nixos        NixOS 26.05 x86_64 (64-bit)
+item nixos        NixOS 26.11 x86_64 (64-bit)
 item debian-i386  Debian 12 i686 (32-bit)
 item debian-amd64 Debian Latest amd64 (64-bit)
 item slackware32  Slackware 15.0 x86 (32-bit)
@@ -555,8 +555,8 @@ item rocky        Rocky Linux 10 x86_64 (64-bit)
 item alma         AlmaLinux 10 x86_64 (64-bit)
 item almav2       AlmaLinux 10 x86_64v2 (64-bit)
 item alpine       Alpine Linux 3.24.2 x86 (32-bit)
-item omarchy      Omarchy 4.6.0 x86_64 (64-bit)
-item omarchy-arm  Omarchy 4.6.0 ARM64 (aarch64)
+item omarchy      Omarchy 4.6.1 x86_64 (64-bit)
+item omarchy-arm  Omarchy 4.6.1 ARM64 (aarch64)
 item windows7     Windows 7 Professional SP1 (32-bit)
 item windows10    Windows 10 Professional (32-bit)
 item windows11    Windows 11 Professional (64-bit)
