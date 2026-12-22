@@ -27,6 +27,7 @@
       nmap
       zstd
       opencode
+      fastfetch
     ];
   };
 }
