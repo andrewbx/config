@@ -102,7 +102,7 @@
         }),
       })
 
-      vim.lsp.config('nixd', {})
+      vim.lsp.config('nil_ls', {})
       vim.lsp.config('lua_ls', {
         settings = {
           Lua = {
@@ -114,7 +114,7 @@
       })
 
       vim.lsp.enable({
-        'nixd',
+        'nix_ls',
         'lua_ls',
       })
 
@@ -142,7 +142,7 @@
       ripgrep
       fd
       git
-      nixd
+      nil
       alejandra
       lua-language-server
     ];

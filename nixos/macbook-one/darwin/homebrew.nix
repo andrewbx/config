@@ -7,6 +7,10 @@
       autoUpdate = true;
       upgrade = true;
       cleanup = "uninstall";
+      extraEnv = {
+        HOMEBREW_NO_ANALYTICS = "1";
+        HOMEBREW_NO_ENV_HINTS = "1";
+      };
     };
 
     global = {
@@ -53,11 +57,19 @@
       "ollama"
       "rdap"
       "removemacai"
+      "mtr"
     ];
 
     taps = [
-      "colindean/fonts-nonfree"
-      "omlahore/tap"
+      {
+        name = "colindean/fonts-nonfree";
+        trusted = true;
+      }
+
+      {
+        name = "omlahore/tap";
+        trusted = true;
+      }
     ];
   };
 }
