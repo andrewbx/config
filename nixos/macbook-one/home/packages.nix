@@ -28,6 +28,7 @@
       zstd
       opencode
       fastfetch
+      cliamp
     ];
   };
 }

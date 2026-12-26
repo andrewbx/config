@@ -4,7 +4,7 @@
     enable = true;
 
     onActivation = {
-      autoUpdate = false;
+      autoUpdate = true;
       upgrade = true;
       cleanup = "uninstall";
     };
@@ -32,6 +32,9 @@
       "logi-options+"
       "visual-studio-code"
       "onlyoffice"
+      "font-microsoft-office"
+      "font-microsoft-aptos"
+      "font-microsoft-fluent"
     ];
 
     brews = [
@@ -49,10 +52,12 @@
       "uade"
       "ollama"
       "rdap"
+      "removemacai"
     ];
 
     taps = [
-      "cloudflare/cloudflare"
+      "colindean/fonts-nonfree"
+      "omlahore/tap"
     ];
   };
 }
