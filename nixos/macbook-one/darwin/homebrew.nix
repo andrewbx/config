@@ -39,6 +39,7 @@
       "font-microsoft-office"
       "font-microsoft-aptos"
       "font-microsoft-fluent"
+      "macfuse"
     ];
 
     brews = [
@@ -58,6 +59,9 @@
       "rdap"
       "removemacai"
       "mtr"
+      "libimobiledevice"
+      "libimobiledevice-glue"
+      "ifuse-mac"
     ];
 
     taps = [
@@ -68,6 +72,11 @@
 
       {
         name = "omlahore/tap";
+        trusted = true;
+      }
+
+      {
+        name = "gromgit/fuse";
         trusted = true;
       }
     ];
