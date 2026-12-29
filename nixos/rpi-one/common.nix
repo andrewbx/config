@@ -4,7 +4,7 @@
   options.myConfig = {
     user = lib.mkOption {
       type = lib.types.str;
-      default = "andrew";
+      default = "rpi-admin";
     };
 
     group = lib.mkOption {
