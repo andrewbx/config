@@ -5,6 +5,7 @@ let
   synologyToNixos = [
     "GetMail"
     "ProtonMail-Bridge"
+    "Asterisk"
   ];
 
   nixosToSynology = [

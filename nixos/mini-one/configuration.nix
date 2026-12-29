@@ -25,7 +25,7 @@
     max-substitution-jobs = 4;
     max-jobs = 2;
     cores = 1;
-    trusted-users = [ "root" "andrew" "build" ];
+    trusted-users = [ "root" "mini-admin" "build" ];
     extra-platforms = [ "aarch64-linux" ];
   };
 
@@ -129,10 +129,10 @@
   services.libinput.enable = false;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.andrew = {
+  users.users.mini-admin = {
     isNormalUser = true;
     uid = 1027;
-    description = "Andrew";
+    description = "Mini Admin";
     extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqryoaEsOOsEMlIM8pueomqeBj15MaGZuhAs2wwtUxX"

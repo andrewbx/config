@@ -4,7 +4,7 @@
   options.myConfig = {
     user = lib.mkOption {
       type = lib.types.str;
-      default = "andrew";
+      default = "mini-admin";
     };
 
     group = lib.mkOption {
