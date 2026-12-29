@@ -40,6 +40,7 @@
       "font-microsoft-aptos"
       "font-microsoft-fluent"
       "macfuse"
+      "dbeaver-community"
     ];
 
     brews = [

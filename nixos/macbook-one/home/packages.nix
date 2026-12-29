@@ -12,6 +12,7 @@
       inetutils
       qrencode
       jq
+      gh
       wget
       gnupg
       tree
