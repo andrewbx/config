@@ -32,10 +32,10 @@ let
     "https://dl-cdn.alpinelinux.org/alpine/latest-stable";
 
   omarchyUrl =
-    "https://iso.omarchy.org/omarchy-4.6.1-x86.iso";
+    "https://iso.omarchy.org/omarchy-4.6.3-x86.iso";
 
   omarchyArmUrl =
-    "https://iso.omarchy.org/omarchy-4.6.1-aarch64.iso";
+    "https://iso.omarchy.org/omarchy-4.6.3-aarch64.iso";
 
 in
 {
@@ -374,7 +374,7 @@ in
 
       echo
       echo "========================================"
-      echo " Downloading Omarchy 4.6.1"
+      echo " Downloading Omarchy 4.6.3"
       echo "========================================"
 
       omarchyIso="$(mktemp)"
@@ -405,7 +405,7 @@ in
 
       echo
       echo "========================================"
-      echo " Downloading Omarchy 4.6.1 ARM64"
+      echo " Downloading Omarchy 4.6.3 ARM64"
       echo "========================================"
 
       omarchyArmIso="$(mktemp)"
@@ -526,7 +526,7 @@ LABEL alpine
     APPEND initrd=alpine/initramfs-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://172.16.16.253/alpine/modloop-lts alpine_repo=${alpineUrl}/main
 
 LABEL omarchy
-    MENU LABEL Omarchy 4.6.1 (64-bit)             x86_64
+    MENU LABEL Omarchy 4.6.3 (64-bit)             x86_64
     KERNEL omarchy/vmlinuz
     APPEND initrd=omarchy/initramfs ip=dhcp archisobasedir=arch archiso_http_srv=${pxebootUrl}/omarchy/
 EOF
@@ -555,8 +555,8 @@ item rocky        Rocky Linux 10 x86_64 (64-bit)
 item alma         AlmaLinux 10 x86_64 (64-bit)
 item almav2       AlmaLinux 10 x86_64v2 (64-bit)
 item alpine       Alpine Linux 3.24.2 x86 (32-bit)
-item omarchy      Omarchy 4.6.1 x86_64 (64-bit)
-item omarchy-arm  Omarchy 4.6.1 ARM64 (aarch64)
+item omarchy      Omarchy 4.6.3 x86_64 (64-bit)
+item omarchy-arm  Omarchy 4.6.3 ARM64 (aarch64)
 item windows7     Windows 7 Professional SP1 (32-bit)
 item windows10    Windows 10 Professional (32-bit)
 item windows11    Windows 11 Professional (64-bit)
