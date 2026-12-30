@@ -47,6 +47,7 @@
       "ancient"
       "bitwarden-cli"
       "e2fsprogs"
+      "smartmontools"
       "fs-uae"
       "gnupg"
       "lhasa"
@@ -63,6 +64,7 @@
       "libimobiledevice"
       "libimobiledevice-glue"
       "ifuse-mac"
+      "fio"
     ];
 
     taps = [
